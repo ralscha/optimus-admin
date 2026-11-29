@@ -44,6 +44,8 @@ import { csvCell, downloadTextFile } from "../../core/download";
         (onClick)="edit()"
     /></app-page-header>
     <div class="table-toolbar">
+      <p-button label="Copy TSV" [outlined]="true" (onClick)="copyTsv()" />
+      <span role="status">{{ copyStatus() }}</span>
       <span class="search-field"
         ><i class="pi pi-search" aria-hidden="true"></i
         ><input
@@ -296,6 +298,14 @@ export class TasksPage {
     }
     this.selected.set([]);
   }
+  readonly copyStatus = signal("");
+  async copyTsv(): Promise<void> {
+    const rows = [["ID", "Title", "Status", "Priority", "Label"], ...this.filtered().map(t => [t.id,t.title,t.status,t.priority,t.label])];
+    const text = rows.map(row => row.map(cell => csvCell(cell.replace(/[\t\r\n]+/g, " "))).join("\t")).join("\n");
+    try { await navigator.clipboard.writeText(text); this.copyStatus.set("Tasks copied"); }
+    catch { this.copyStatus.set("Could not copy tasks"); }
+  }
+
   export(): void {
     downloadTextFile(
       "tasks.csv",

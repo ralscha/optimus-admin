@@ -62,7 +62,7 @@ export function calendarDays(month: Date): Date[] {
           label="Today"
           [outlined]="true"
           severity="secondary"
-          (onClick)="month.set(today)"
+          (onClick)="setMonth(today)"
         />
       </div>
       <div class="calendar-scroll">
@@ -255,7 +255,20 @@ export class CalendarPage {
   readonly store = inject(AdminStore);
   private readonly confirmation = inject(ConfirmationService);
   readonly today = new Date();
-  readonly month = signal(this.today);
+  readonly month = signal(this.restoreMonth());
+  private restoreMonth(): Date {
+    try {
+      const value = localStorage.getItem('optimus-calendar-month') ?? '';
+      const date = new Date(value);
+      if (!Number.isNaN(date.getTime())) return date;
+    } catch { /* Storage may be disabled. */ }
+    return this.today;
+  }
+
+  setMonth(date: Date): void {
+    this.month.set(date);
+    try { localStorage.setItem('optimus-calendar-month', date.toISOString()); } catch { /* Keep the view in memory. */ }
+  }
   readonly days = computed(() => calendarDays(this.month()));
   readonly weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   readonly visible = signal(false);
@@ -286,9 +299,8 @@ export class CalendarPage {
       .filter((e) => this.sameDay(new Date(e.startsAt), day));
   }
   move(offset: number): void {
-    this.month.update(
-      (date) => new Date(date.getFullYear(), date.getMonth() + offset, 1),
-    );
+    const date = this.month();
+    this.setMonth(new Date(date.getFullYear(), date.getMonth() + offset, 1));
   }
   edit(event?: CalendarEvent, day = new Date()): void {
     this.editing.set(event ?? null);
