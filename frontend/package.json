@@ -16,7 +16,7 @@
     "format": "prettier --write src *.json *.js *.ts"
   },
   "dependencies": {
-    "@angular/cdk": "22.3.2",
+    "@angular/cdk": "22.3.3",
     "@angular/common": "22.3.2",
     "@angular/compiler": "22.3.2",
     "@angular/core": "22.3.2",
@@ -33,15 +33,15 @@
   },
   "devDependencies": {
     "@angular-eslint/builder": "22.8.0",
-    "@angular/build": "22.3.0",
-    "@angular/cli": "22.3.0",
+    "@angular/build": "22.3.1",
+    "@angular/cli": "22.3.1",
     "@angular/compiler-cli": "22.3.2",
     "@eslint/js": "10.0.1",
     "@playwright/test": "^1.65.2",
     "angular-eslint": "22.8.0",
     "axe-core": "4.14.1",
     "eslint": "10.16.0",
-    "jsdom": "31.0.1",
+    "jsdom": "31.2.0",
     "prettier": "3.10.2",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0",
